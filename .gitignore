@@ -22,6 +22,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .DS_Store
+.workspace-protocol-backup/
 
 # Environment files
 .env

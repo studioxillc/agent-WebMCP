@@ -102,7 +102,11 @@ jobs:
           fi
 
           echo "Publishing packages to NPM via Trusted Publishing..."
+          trap 'node scripts/rewrite-workspace-protocol.mjs restore' EXIT
+          node scripts/rewrite-workspace-protocol.mjs rewrite
           bun x changeset publish
+          node scripts/rewrite-workspace-protocol.mjs restore
+          trap - EXIT
 
           NEW_VER=$(node -p "require('./packages/sdk/package.json').version")
           echo "Committing version bump to $NEW_VER and syncing release tags..."
