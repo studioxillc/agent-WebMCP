@@ -1,4 +1,4 @@
-import { createWebMCPHttpHandler, type WebStandardHttpTransport } from '@thestudioxi/webmcp';
+import { createWebMCPHttpHandler, type WebStandardHttpTransport } from '@studioxi/webmcp';
 
 /**
  * Minimal Express-compatible types.

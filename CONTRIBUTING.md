@@ -46,7 +46,7 @@ This project uses [Bun](https://bun.sh) as the package manager, test runner, and
 
 ## 📐 Project Structure
 
-- `packages/sdk`: Core `@thestudioxi/webmcp` TypeScript package.
+- `packages/sdk`: Core `@studioxi/webmcp` TypeScript package.
 - `packages/adapters/*`: Framework adapters (Express, Hono, Nest, Vercel AI).
 - `examples/agentic-app`: Example AI Agent application demonstrating WebMCP tool execution.
 - `skills/`: Project-specific skills for AI assistants working in this repository.
@@ -56,8 +56,8 @@ This project uses [Bun](https://bun.sh) as the package manager, test runner, and
 
 ## 📦 Monorepo Dependency Guidelines
 
-When referencing internal workspace packages (e.g., `@thestudioxi/webmcp` in adapter or example packages):
-- Use explicit semver range declarations with the workspace protocol (e.g., `"@thestudioxi/webmcp": "workspace:^0.1.1"`), rather than unbounded wildcards (`"workspace:*"`).
+When referencing internal workspace packages (e.g., `@studioxi/webmcp` in adapter or example packages):
+- Use explicit semver range declarations with the workspace protocol (e.g., `"@studioxi/webmcp": "workspace:^0.1.1"`), rather than unbounded wildcards (`"workspace:*"`).
 - This ensures published packages clearly define their minimum version compatibility for NPM distribution while seamlessly resolving to local workspace sources in local development and CI builds.
 
 
@@ -66,7 +66,7 @@ When referencing internal workspace packages (e.g., `@thestudioxi/webmcp` in ada
 ## 🚀 Release & Versioning Strategy
 
 This project uses [Changesets](https://github.com/changesets/changesets) for automated package versioning and NPM publishing:
-- **Fixed Version Group**: `@thestudioxi/webmcp` and all adapter packages (`@thestudioxi/webmcp-adapter-*`) are configured in a `fixed` version group in `.changeset/config.json`. Whenever any package in this group is bumped, all related packages in the group are released together with the exact same version number (in lockstep).
+- **Fixed Version Group**: `@studioxi/webmcp` and all adapter packages (`@studioxi/webmcp-adapter-*`) are configured in a `fixed` version group in `.changeset/config.json`. Whenever any package in this group is bumped, all related packages in the group are released together with the exact same version number (in lockstep).
 - **Automated Patch Fallback**: When commits land on `main` without an explicit changeset file, our CI release workflow automatically generates a fallback patch changeset for all public workspace packages using `bun run generate:auto-patch`. This ensures continuous automated delivery of incremental improvements without requiring manual version bumps for every chore or documentation fix.
 
 

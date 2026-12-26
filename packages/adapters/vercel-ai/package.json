@@ -1,5 +1,5 @@
 {
-  "name": "@thestudioxi/webmcp-adapter-vercel-ai",
+  "name": "@studioxi/webmcp-adapter-vercel-ai",
   "version": "0.3.0",
   "description": "Vercel AI SDK Adapter for WebMCP (Model Context Protocol)",
   "main": "./dist/index.js",
@@ -14,11 +14,11 @@
     "access": "public"
   },
   "scripts": {
-    "build": "bun build ./src/index.ts --outdir ./dist --target node --external zod --external @thestudioxi/webmcp && bun x tsc --declaration --emitDeclarationOnly --outDir ./dist",
+    "build": "bun build ./src/index.ts --outdir ./dist --target node --external zod --external @studioxi/webmcp && bun x tsc --declaration --emitDeclarationOnly --outDir ./dist",
     "check": "bun x tsc --noEmit"
   },
   "dependencies": {
-    "@thestudioxi/webmcp": "workspace:^0.3.0",
+    "@studioxi/webmcp": "workspace:^0.3.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

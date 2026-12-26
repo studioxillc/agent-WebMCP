@@ -1,4 +1,5 @@
 # @thestudioxi/webmcp-adapter-nest
+> **Scope migration:** this package was previously published as `@thestudioxi/webmcp-adapter-nest` and is now published as `@studioxi/webmcp-adapter-nest`. Entries below are historical and keep the name used at the time of each release.
 
 ## 0.3.0
 

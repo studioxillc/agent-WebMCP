@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { WebMCPToolDefinition } from '@thestudioxi/webmcp';
+import type { WebMCPToolDefinition } from '@studioxi/webmcp';
 
 /**
  * Converts JSON Schema property type definitions into Zod schemas.

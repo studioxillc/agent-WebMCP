@@ -1,4 +1,5 @@
 # @thestudioxi/webmcp-adapter-vercel-ai
+> **Scope migration:** this package was previously published as `@thestudioxi/webmcp-adapter-vercel-ai` and is now published as `@studioxi/webmcp-adapter-vercel-ai`. Entries below are historical and keep the name used at the time of each release.
 
 ## 0.3.0
 

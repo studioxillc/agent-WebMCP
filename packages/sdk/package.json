@@ -1,5 +1,5 @@
 {
-  "name": "@thestudioxi/webmcp",
+  "name": "@studioxi/webmcp",
   "version": "0.3.0",
   "description": "TypeScript SDK for WebMCP - Connecting Web AI agents to browser content and local network resources.",
   "main": "./dist/index.js",

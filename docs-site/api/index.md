@@ -81,7 +81,7 @@ interface WebMCPResponse {
 Agent-side client for discovering and calling tools.
 
 ```ts
-import { WebMCPClient } from '@thestudioxi/webmcp';
+import { WebMCPClient } from '@studioxi/webmcp';
 
 const client = new WebMCPClient({
   transport: myTransport,
@@ -103,7 +103,7 @@ const client = new WebMCPClient({
 Tool host and JSON-RPC dispatcher.
 
 ```ts
-import { WebMCPServer } from '@thestudioxi/webmcp';
+import { WebMCPServer } from '@studioxi/webmcp';
 
 const server = new WebMCPServer({ transport: myTransport });
 ```
@@ -121,7 +121,7 @@ const server = new WebMCPServer({ transport: myTransport });
 Frontend SDK for browser-side tool hosting.
 
 ```ts
-import { createFrontendBridge } from '@thestudioxi/webmcp';
+import { createFrontendBridge } from '@studioxi/webmcp';
 
 const bridge = createFrontendBridge({
   transport: myTransport,
@@ -144,7 +144,7 @@ const bridge = createFrontendBridge({
 Backend SDK for server-side agent integration.
 
 ```ts
-import { createBackendAgentClient } from '@thestudioxi/webmcp';
+import { createBackendAgentClient } from '@studioxi/webmcp';
 
 const agent = createBackendAgentClient({ transport: myTransport });
 ```
@@ -167,7 +167,7 @@ const agent = createBackendAgentClient({ transport: myTransport });
 For in-page communication (iframes, workers, content scripts).
 
 ```ts
-import { MessageChannelTransport } from '@thestudioxi/webmcp';
+import { MessageChannelTransport } from '@studioxi/webmcp';
 
 const { port1, port2 } = new MessageChannel();
 const transport = new MessageChannelTransport(port1);
@@ -178,7 +178,7 @@ const transport = new MessageChannelTransport(port1);
 For local network IPC over WebSocket.
 
 ```ts
-import { WebSocketTransport } from '@thestudioxi/webmcp';
+import { WebSocketTransport } from '@studioxi/webmcp';
 
 const transport = new WebSocketTransport({
   url: 'ws://localhost:8765',  // client mode
@@ -193,7 +193,7 @@ const transport = new WebSocketTransport({
 For HTTP-based request/response communication.
 
 ```ts
-import { WebStandardHttpTransport } from '@thestudioxi/webmcp';
+import { WebStandardHttpTransport } from '@studioxi/webmcp';
 
 const transport = new WebStandardHttpTransport({
   corsOrigin: '*',
@@ -210,7 +210,7 @@ const transport = new WebStandardHttpTransport({
 Helper that returns a fetch-compatible handler:
 
 ```ts
-import { createWebMCPHttpHandler } from '@thestudioxi/webmcp';
+import { createWebMCPHttpHandler } from '@studioxi/webmcp';
 
 const handler = createWebMCPHttpHandler(transport);
 // handler: (request: Request) => Promise<Response>

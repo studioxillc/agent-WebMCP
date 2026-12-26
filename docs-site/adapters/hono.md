@@ -5,15 +5,15 @@ The Hono adapter creates a route handler for Hono applications. Since Hono uses 
 ## Installation
 
 ```bash
-bun add @thestudioxi/webmcp @thestudioxi/webmcp-adapter-hono hono
+bun add @studioxi/webmcp @studioxi/webmcp-adapter-hono hono
 ```
 
 ## Usage
 
 ```ts
 import { Hono } from 'hono';
-import { WebMCPServer, WebStandardHttpTransport } from '@thestudioxi/webmcp';
-import { createHonoWebMCPHandler } from '@thestudioxi/webmcp-adapter-hono';
+import { WebMCPServer, WebStandardHttpTransport } from '@studioxi/webmcp';
+import { createHonoWebMCPHandler } from '@studioxi/webmcp-adapter-hono';
 
 // Create transport and server
 const transport = new WebStandardHttpTransport();

@@ -25,11 +25,11 @@ With WebMCP, AI agents can:
 
 | Package | Version | Description |
 |---|---|---|
-| [`@thestudioxi/webmcp`](./packages/sdk) | [![npm](https://img.shields.io/npm/v/@thestudioxi/webmcp.svg)](https://www.npmjs.com/package/@thestudioxi/webmcp) | Core SDK — Client, Server, Transports |
-| [`@thestudioxi/webmcp-adapter-express`](./packages/adapters/express) | [![npm](https://img.shields.io/npm/v/@thestudioxi/webmcp-adapter-express.svg)](https://www.npmjs.com/package/@thestudioxi/webmcp-adapter-express) | Express.js middleware adapter |
-| [`@thestudioxi/webmcp-adapter-hono`](./packages/adapters/hono) | [![npm](https://img.shields.io/npm/v/@thestudioxi/webmcp-adapter-hono.svg)](https://www.npmjs.com/package/@thestudioxi/webmcp-adapter-hono) | Hono framework route handler |
-| [`@thestudioxi/webmcp-adapter-nest`](./packages/adapters/nest) | [![npm](https://img.shields.io/npm/v/@thestudioxi/webmcp-adapter-nest.svg)](https://www.npmjs.com/package/@thestudioxi/webmcp-adapter-nest) | NestJS server adapter |
-| [`@thestudioxi/webmcp-adapter-vercel-ai`](./packages/adapters/vercel-ai) | [![npm](https://img.shields.io/npm/v/@thestudioxi/webmcp-adapter-vercel-ai.svg)](https://www.npmjs.com/package/@thestudioxi/webmcp-adapter-vercel-ai) | Vercel AI SDK tool converter |
+| [`@studioxi/webmcp`](./packages/sdk) | [![npm](https://img.shields.io/npm/v/@studioxi/webmcp.svg)](https://www.npmjs.com/package/@studioxi/webmcp) | Core SDK — Client, Server, Transports |
+| [`@studioxi/webmcp-adapter-express`](./packages/adapters/express) | [![npm](https://img.shields.io/npm/v/@studioxi/webmcp-adapter-express.svg)](https://www.npmjs.com/package/@studioxi/webmcp-adapter-express) | Express.js middleware adapter |
+| [`@studioxi/webmcp-adapter-hono`](./packages/adapters/hono) | [![npm](https://img.shields.io/npm/v/@studioxi/webmcp-adapter-hono.svg)](https://www.npmjs.com/package/@studioxi/webmcp-adapter-hono) | Hono framework route handler |
+| [`@studioxi/webmcp-adapter-nest`](./packages/adapters/nest) | [![npm](https://img.shields.io/npm/v/@studioxi/webmcp-adapter-nest.svg)](https://www.npmjs.com/package/@studioxi/webmcp-adapter-nest) | NestJS server adapter |
+| [`@studioxi/webmcp-adapter-vercel-ai`](./packages/adapters/vercel-ai) | [![npm](https://img.shields.io/npm/v/@studioxi/webmcp-adapter-vercel-ai.svg)](https://www.npmjs.com/package/@studioxi/webmcp-adapter-vercel-ai) | Vercel AI SDK tool converter |
 
 ---
 
@@ -42,20 +42,20 @@ With WebMCP, AI agents can:
 
 ```bash
 # Install the core SDK
-bun add @thestudioxi/webmcp
+bun add @studioxi/webmcp
 
 # Install an adapter for your framework
-bun add @thestudioxi/webmcp-adapter-express   # Express.js
-bun add @thestudioxi/webmcp-adapter-hono      # Hono
-bun add @thestudioxi/webmcp-adapter-nest      # NestJS
-bun add @thestudioxi/webmcp-adapter-vercel-ai # Vercel AI SDK
+bun add @studioxi/webmcp-adapter-express   # Express.js
+bun add @studioxi/webmcp-adapter-hono      # Hono
+bun add @studioxi/webmcp-adapter-nest      # NestJS
+bun add @studioxi/webmcp-adapter-vercel-ai # Vercel AI SDK
 ```
 
 ---
 
 ## 🌐 WebMCP Browser API Surfaces
 
-`@thestudioxi/webmcp` provides a browser polyfill (`injectWebMCPPolyfill`) and surface resolver (`getModelContext`) aligned with the evolving W3C WebMCP browser API:
+`@studioxi/webmcp` provides a browser polyfill (`injectWebMCPPolyfill`) and surface resolver (`getModelContext`) aligned with the evolving W3C WebMCP browser API:
 
 | Surface | Status | Details |
 |---|---|---|
@@ -64,7 +64,7 @@ bun add @thestudioxi/webmcp-adapter-vercel-ai # Vercel AI SDK
 | `navigator.modelContext` | **Legacy fallback** | Retained for backwards compatibility with older browsers and existing code. If a legacy `navigator.modelContext` already exists and `document.modelContext` does not, the polyfill reuses it; otherwise it mirrors the polyfill onto `navigator.modelContext` without ever overwriting native browser implementations. |
 
 ```ts
-import { getModelContext, injectWebMCPPolyfill } from '@thestudioxi/webmcp';
+import { getModelContext, injectWebMCPPolyfill } from '@studioxi/webmcp';
 
 // Installs on document.modelContext (primary), exposes window.toolManager (draft),
 // and mirrors navigator.modelContext (legacy) without overwriting native implementations.
@@ -99,8 +99,8 @@ WebMCP provides zero-dependency adapters that bridge the core SDK to popular web
 
 ```ts
 import express from 'express';
-import { WebMCPServer, WebStandardHttpTransport } from '@thestudioxi/webmcp';
-import { createExpressWebMCPMiddleware } from '@thestudioxi/webmcp-adapter-express';
+import { WebMCPServer, WebStandardHttpTransport } from '@studioxi/webmcp';
+import { createExpressWebMCPMiddleware } from '@studioxi/webmcp-adapter-express';
 
 const transport = new WebStandardHttpTransport();
 const server = new WebMCPServer({ transport });
@@ -122,8 +122,8 @@ app.listen(3000);
 
 ```ts
 import { Hono } from 'hono';
-import { WebMCPServer, WebStandardHttpTransport } from '@thestudioxi/webmcp';
-import { createHonoWebMCPHandler } from '@thestudioxi/webmcp-adapter-hono';
+import { WebMCPServer, WebStandardHttpTransport } from '@studioxi/webmcp';
+import { createHonoWebMCPHandler } from '@studioxi/webmcp-adapter-hono';
 
 const transport = new WebStandardHttpTransport();
 const server = new WebMCPServer({ transport });
@@ -140,7 +140,7 @@ export default app;
 
 ```ts
 import { Controller, Post, Req } from '@nestjs/common';
-import { WebMCPAdapter } from '@thestudioxi/webmcp-adapter-nest';
+import { WebMCPAdapter } from '@studioxi/webmcp-adapter-nest';
 
 @Controller('api/webmcp')
 export class WebMCPController {
@@ -162,8 +162,8 @@ export class WebMCPController {
 
 ```ts
 import { streamText } from 'ai';
-import { createBackendAgentClient } from '@thestudioxi/webmcp';
-import { webmcpToVercelAITools } from '@thestudioxi/webmcp-adapter-vercel-ai';
+import { createBackendAgentClient } from '@studioxi/webmcp';
+import { webmcpToVercelAITools } from '@studioxi/webmcp-adapter-vercel-ai';
 
 const agentClient = createBackendAgentClient({ transport: myTransport });
 await agentClient.connect();
@@ -187,7 +187,7 @@ This project is organized as an **AI-Native Bun Monorepo**:
 ```
 agent-WebMCP/
 ├── packages/
-│   ├── sdk/                        # Core @thestudioxi/webmcp package
+│   ├── sdk/                        # Core @studioxi/webmcp package
 │   │   ├── src/client/             # WebMCPClient — agent-side tool consumer
 │   │   ├── src/server/             # WebMCPServer — tool host & JSON-RPC dispatcher
 │   │   ├── src/transports/         # WebSocket, MessageChannel, HTTP transports

@@ -22,10 +22,10 @@ The adapters are thin wrappers that convert between framework-specific request/r
 
 | Adapter | Package | Framework |
 |---|---|---|
-| [Express.js](/adapters/express) | `@thestudioxi/webmcp-adapter-express` | Express 4/5 |
-| [Hono](/adapters/hono) | `@thestudioxi/webmcp-adapter-hono` | Hono |
-| [NestJS](/adapters/nest) | `@thestudioxi/webmcp-adapter-nest` | NestJS |
-| [Vercel AI SDK](/adapters/vercel-ai) | `@thestudioxi/webmcp-adapter-vercel-ai` | Vercel AI SDK |
+| [Express.js](/adapters/express) | `@studioxi/webmcp-adapter-express` | Express 4/5 |
+| [Hono](/adapters/hono) | `@studioxi/webmcp-adapter-hono` | Hono |
+| [NestJS](/adapters/nest) | `@studioxi/webmcp-adapter-nest` | NestJS |
+| [Vercel AI SDK](/adapters/vercel-ai) | `@studioxi/webmcp-adapter-vercel-ai` | Vercel AI SDK |
 
 ## No Adapter Needed
 
@@ -36,7 +36,7 @@ import {
   WebMCPServer,
   WebStandardHttpTransport,
   createWebMCPHttpHandler,
-} from '@thestudioxi/webmcp';
+} from '@studioxi/webmcp';
 
 const transport = new WebStandardHttpTransport();
 const server = new WebMCPServer({ transport });

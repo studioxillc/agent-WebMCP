@@ -1,7 +1,7 @@
 /**
  * Offline W3C WebMCP Specification Drift Audit
  *
- * Audits @thestudioxi/webmcp's browser polyfill against:
+ * Audits @studioxi/webmcp's browser polyfill against:
  *   1. Upstream `webmcp-types/index.d.ts` when installed in `node_modules`
  *      (or the checked-in `scripts/webmcp-spec-contract.json` offline contract otherwise).
  *   2. Documented browser API surfaces:

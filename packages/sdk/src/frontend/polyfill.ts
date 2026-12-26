@@ -166,7 +166,7 @@ export interface ToolManagerLike {
 }
 
 /**
- * Backwards-compatible legacy ModelContext interface (used by earlier `@thestudioxi/webmcp` versions
+ * Backwards-compatible legacy ModelContext interface (used by earlier `@studioxi/webmcp` versions
  * and pre-Chrome 152 `navigator.modelContext` code).
  */
 export interface ModelContext {
@@ -223,7 +223,7 @@ export interface WebMCPWindow extends Window {
 /**
  * Guarded global augmentations for surfaces NOT declared by `webmcp-types@0.2.1`.
  * (`Document.modelContext` is intentionally NOT re-declared globally here so that installing
- * `webmcp-types` alongside `@thestudioxi/webmcp` never triggers TS2717 property type conflicts.
+ * `webmcp-types` alongside `@studioxi/webmcp` never triggers TS2717 property type conflicts.
  * Use `getModelContext()` or `WebMCPDocument` for strongly typed access without `webmcp-types`.)
  */
 declare global {

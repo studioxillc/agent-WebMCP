@@ -35,7 +35,7 @@ WebMCP is built around three fundamental components that work together to enable
 The **client** is used by AI agent runtimes to discover and invoke tools. It communicates over a transport using JSON-RPC 2.0.
 
 ```ts
-import { WebMCPClient } from '@thestudioxi/webmcp';
+import { WebMCPClient } from '@studioxi/webmcp';
 
 const client = new WebMCPClient({
   transport: myTransport,
@@ -69,7 +69,7 @@ await client.disconnect();
 The **server** hosts tool handlers and dispatches incoming JSON-RPC requests to the appropriate handler.
 
 ```ts
-import { WebMCPServer } from '@thestudioxi/webmcp';
+import { WebMCPServer } from '@studioxi/webmcp';
 
 const server = new WebMCPServer({ transport: myTransport });
 
@@ -180,7 +180,7 @@ WebMCP uses a **dual SDK** architecture for a clean separation:
 Runs in the browser. Hosts a `WebMCPServer` and registers tools that interact with the page DOM, storage, and navigation:
 
 ```ts
-import { createFrontendBridge } from '@thestudioxi/webmcp';
+import { createFrontendBridge } from '@studioxi/webmcp';
 
 const bridge = createFrontendBridge({
   transport: myTransport,
@@ -195,7 +195,7 @@ await bridge.start();
 Runs on the server/agent side. Wraps `WebMCPClient` with higher-level methods and Vercel AI SDK integration:
 
 ```ts
-import { createBackendAgentClient } from '@thestudioxi/webmcp';
+import { createBackendAgentClient } from '@studioxi/webmcp';
 
 const agent = createBackendAgentClient({ transport: myTransport });
 await agent.connect();

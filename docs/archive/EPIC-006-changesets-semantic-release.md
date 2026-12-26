@@ -5,7 +5,7 @@
 
 ## Objective
 
-Set up Changesets (`@changesets/cli` & `changesets/action`) in the monorepo for automated semantic versioning, multi-package publishing (`@thestudioxi/webmcp` and `@webmcp/adapter-*`), automated Release PR creation, and NPM deployment via GitHub Actions.
+Set up Changesets (`@changesets/cli` & `changesets/action`) in the monorepo for automated semantic versioning, multi-package publishing (`@studioxi/webmcp` and `@webmcp/adapter-*`), automated Release PR creation, and NPM deployment via GitHub Actions.
 
 ## Tasks
 

@@ -2,8 +2,8 @@
 
 - **Status**: Completed (v1.0.0)
 - **Target Version**: v1.0.0
-- **Primary Package**: `@thestudioxi/webmcp`
-- **Adapters**: `@thestudioxi/webmcp-adapter-vercel-ai`, `@thestudioxi/webmcp-adapter-express`, `@thestudioxi/webmcp-adapter-hono`
+- **Primary Package**: `@studioxi/webmcp`
+- **Adapters**: `@studioxi/webmcp-adapter-vercel-ai`, `@studioxi/webmcp-adapter-express`, `@studioxi/webmcp-adapter-hono`
 
 ## Problem Statement
 
@@ -11,7 +11,7 @@ Developers building web AI agents currently struggle to communicate with browser
 
 ## Goals
 
-1. Provide an open-source, developer-friendly TypeScript SDK built on Bun (`@thestudioxi/webmcp`).
+1. Provide an open-source, developer-friendly TypeScript SDK built on Bun (`@studioxi/webmcp`).
 2. Enable zero-config tool registration and execution over bi-directional transports (`WebSocketTransport`, `MessageChannelTransport`, `HttpStandardTransport`).
 3. Offer modular framework adapters for Vercel AI SDK, Express, and Hono.
 4. Deliver interactive documentation & playground (`docs-site`) along with example applications.

@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@thestudioxi/webmcp'],
+  transpilePackages: ['@studioxi/webmcp'],
 };
 
 export default nextConfig;

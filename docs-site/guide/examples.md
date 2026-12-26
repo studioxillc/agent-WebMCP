@@ -38,7 +38,7 @@ bun run example:next
 ```
 
 ### What It Demonstrates
-- Using `@thestudioxi/webmcp-adapter-vercel-ai` to convert WebMCP tools into Vercel AI SDK format
+- Using `@studioxi/webmcp-adapter-vercel-ai` to convert WebMCP tools into Vercel AI SDK format
 - Streaming AI responses with `streamText()` that autonomously call WebMCP tools
 - Server-side API route (`/api/chat`) that bridges LLM → WebMCP tools
 - Client-side chat UI with real-time message streaming

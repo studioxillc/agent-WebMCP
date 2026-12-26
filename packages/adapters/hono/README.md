@@ -1,19 +1,19 @@
-# @thestudioxi/webmcp-adapter-hono
+# @studioxi/webmcp-adapter-hono
 
 Hono framework route handler adapter for **WebMCP** (Web Model Context Protocol).
 
 ## Installation
 
 ```bash
-bun add @thestudioxi/webmcp @thestudioxi/webmcp-adapter-hono hono
+bun add @studioxi/webmcp @studioxi/webmcp-adapter-hono hono
 ```
 
 ## Usage
 
 ```ts
 import { Hono } from 'hono';
-import { WebStandardHttpTransport } from '@thestudioxi/webmcp';
-import { createHonoWebMCPHandler } from '@thestudioxi/webmcp-adapter-hono';
+import { WebStandardHttpTransport } from '@studioxi/webmcp';
+import { createHonoWebMCPHandler } from '@studioxi/webmcp-adapter-hono';
 
 const transport = new WebStandardHttpTransport();
 await transport.connect();

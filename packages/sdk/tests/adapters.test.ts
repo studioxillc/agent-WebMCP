@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { createExpressWebMCPMiddleware } from '@thestudioxi/webmcp-adapter-express';
-import { createHonoWebMCPHandler } from '@thestudioxi/webmcp-adapter-hono';
-import { WebMCPAdapter, WebMCPNestAdapter } from '@thestudioxi/webmcp-adapter-nest';
+import { createExpressWebMCPMiddleware } from '@studioxi/webmcp-adapter-express';
+import { createHonoWebMCPHandler } from '@studioxi/webmcp-adapter-hono';
+import { WebMCPAdapter, WebMCPNestAdapter } from '@studioxi/webmcp-adapter-nest';
 import {
   WebStandardHttpTransport,
   WebMCPServer,

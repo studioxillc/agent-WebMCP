@@ -1,4 +1,5 @@
 # @thestudioxi/webmcp-adapter-express
+> **Scope migration:** this package was previously published as `@thestudioxi/webmcp-adapter-express` and is now published as `@studioxi/webmcp-adapter-express`. Entries below are historical and keep the name used at the time of each release.
 
 ## 0.3.0
 

@@ -1,19 +1,19 @@
-# @thestudioxi/webmcp-adapter-vercel-ai
+# @studioxi/webmcp-adapter-vercel-ai
 
 Vercel AI SDK adapter for **WebMCP** (Web Model Context Protocol). Converts WebMCP tool definitions into Vercel AI SDK `tool()` definitions.
 
 ## Installation
 
 ```bash
-bun add @thestudioxi/webmcp @thestudioxi/webmcp-adapter-vercel-ai ai zod
+bun add @studioxi/webmcp @studioxi/webmcp-adapter-vercel-ai ai zod
 ```
 
 ## Usage
 
 ```ts
 import { streamText } from 'ai';
-import { webmcpToVercelAITools } from '@thestudioxi/webmcp-adapter-vercel-ai';
-import { createBackendAgentClient } from '@thestudioxi/webmcp';
+import { webmcpToVercelAITools } from '@studioxi/webmcp-adapter-vercel-ai';
+import { createBackendAgentClient } from '@studioxi/webmcp';
 
 const agentClient = createBackendAgentClient({ transport: myTransport });
 await agentClient.connect();
