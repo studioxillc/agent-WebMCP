@@ -15,7 +15,8 @@ The **W3C Web Machine Learning Community Group** incubates the official WebMCP s
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                    W3C WebML CG (Specification)                        │
-│        • navigator.modelContext API proposal                           │
+│        • document.modelContext (webmcp-types@0.2.1 primary surface)    │
+│        • window.toolManager (Dec 24, 2026 specification draft)         │
 │        • Declarative <form toolname="..."> schema attributes           │
 │        • Native browser & security specs                                │
 └────────────────────────────────────┬────────────────────────────────────┘
@@ -25,8 +26,11 @@ The **W3C Web Machine Learning Community Group** incubates the official WebMCP s
 │                  @thestudioxi/webmcp (SDK & Polyfill)                   │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
 │  │ 1. Standard Polyfill & Compliance Layer                           │  │
-│  │    • Implements W3C navigator.modelContext interface              │  │
+│  │    • Primary document.modelContext polyfill (webmcp-types@0.2.1)  │  │
+│  │    • Forward-compatible window.toolManager (Dec 24, 2026 draft)   │  │
+│  │    • Legacy navigator.modelContext fallback (pre-Chrome 152)      │  │
 │  │    • Parses W3C declarative form tool attributes                  │  │
+│  │    • Offline spec drift audit enforced in CI (check:spec-drift)   │  │
 │  └───────────────────────────────────────────────────────────────────┘  │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
 │  │ 2. Production Developer Ergonomics & Ecosystem                    │  │
@@ -37,12 +41,18 @@ The **W3C Web Machine Learning Community Group** incubates the official WebMCP s
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
+### Browser API Surface Alignment
+
+- **`document.modelContext` (current primary surface)**: Matches [`webmcp-types@0.2.1`](https://www.npmjs.com/package/webmcp-types) (`registerTool(tool, options?)`, `getTools()`, `executeTool()`, `waitForToolsUntil()`, and `EventTarget` events). Replaces `navigator.modelContext`, which was deprecated in Chrome 150 and removed in Chrome 152.
+- **`window.toolManager` (Dec 24, 2026 draft, forward-compatible)**: Exposes `registerTool(tool, options?)` (accepting `naturalLanguageProperties` + `execute`) and `waitForToolsUntil(promise)` backed by the same shared tool registry.
+- **`navigator.modelContext` (legacy fallback)**: Reused if already present on older browsers without `document.modelContext`, or mirrored for backwards compatibility without overwriting any native implementation.
+
 ### Dual-Track Evolution Strategy
 
 1. **Strict Spec Track (Standards Compliance)**
-   - Maintain 100% compatibility with official W3C WebMCP spec drafts and [`webmcp-types`](https://www.npmjs.com/package/webmcp-types).
-   - Provide a browser polyfill so web applications can use standard `navigator.modelContext` today before browser vendors ship native implementations.
-   - Parse and convert W3C declarative HTML `<form>` attributes into registered MCP tools.
+   - Maintain compatibility with official W3C WebMCP spec drafts and [`webmcp-types`](https://www.npmjs.com/package/webmcp-types), verified on every PR by the offline `bun run check:spec-drift` CI audit.
+   - Provide a browser polyfill so web applications can target `document.modelContext` (and prepare for `window.toolManager`) today without breaking legacy `navigator.modelContext` integrations.
+   - Parse and convert W3C declarative HTML `<form>` attributes into registered MCP tools on the resolved primary context.
 
 2. **Ecosystem & Ergonomics Track (Developer Enablement)**
    - Provide framework adapters (`@thestudioxi/webmcp-adapter-*`) for popular web frameworks (Vercel AI SDK, Hono, Express, NestJS).
@@ -62,7 +72,7 @@ The **W3C Web Machine Learning Community Group** incubates the official WebMCP s
 
 ## Long-Term Roadmap & Spec Alignment
 
-- **Phase 1 (Current)**: Decoupled core SDK, zero-dependency transports, framework adapters, and VitePress interactive docs.
-- **Phase 2**: W3C `navigator.modelContext` browser polyfill & HTML form attribute parser.
+- **Phase 1**: Decoupled core SDK, zero-dependency transports, framework adapters, and VitePress interactive docs.
+- **Phase 2 (Current)**: W3C `document.modelContext` primary browser polyfill, forward-compatible `window.toolManager` support, legacy `navigator.modelContext` fallback, declarative HTML form parser, and offline CI spec drift audit (`bun run check:spec-drift`).
 - **Phase 3**: Chrome Extension MV3 background bridge & cross-origin iframe security sandbox.
-- **Phase 4**: Automated W3C spec drift audit CI workflow & standard conformance test suite.
+- **Phase 4**: Expanded W3C conformance test suite tracking upstream spec milestones.

@@ -53,6 +53,44 @@ bun add @thestudioxi/webmcp-adapter-vercel-ai # Vercel AI SDK
 
 ---
 
+## 🌐 WebMCP Browser API Surfaces
+
+`@thestudioxi/webmcp` provides a browser polyfill (`injectWebMCPPolyfill`) and surface resolver (`getModelContext`) aligned with the evolving W3C WebMCP browser API:
+
+| Surface | Status | Details |
+|---|---|---|
+| `document.modelContext` | **Current primary surface** | Matches [`webmcp-types@0.2.1`](https://www.npmjs.com/package/webmcp-types) (`registerTool(tool, options?)`, `getTools()`, `executeTool()`, `waitForToolsUntil()`, plus `toolchange` / `toolactivated` / `toolcancel` events). Replaces `navigator.modelContext`, which was deprecated in Chrome 150 and removed in Chrome 152. |
+| `window.toolManager` | **Forward-compatible / experimental** | Supports the Dec 24, 2026 [`webmachinelearning/webmcp`](https://github.com/webmachinelearning/webmcp) specification draft (`registerTool(tool, options?)` with `naturalLanguageProperties` + `execute`, and `waitForToolsUntil(promise)`), sharing the same underlying tool registry as `document.modelContext`. |
+| `navigator.modelContext` | **Legacy fallback** | Retained for backwards compatibility with older browsers and existing code. If a legacy `navigator.modelContext` already exists and `document.modelContext` does not, the polyfill reuses it; otherwise it mirrors the polyfill onto `navigator.modelContext` without ever overwriting native browser implementations. |
+
+```ts
+import { getModelContext, injectWebMCPPolyfill } from '@thestudioxi/webmcp';
+
+// Installs on document.modelContext (primary), exposes window.toolManager (draft),
+// and mirrors navigator.modelContext (legacy) without overwriting native implementations.
+const modelContext = injectWebMCPPolyfill();
+
+const controller = new AbortController();
+await modelContext.registerTool(
+  {
+    name: 'get_page_title',
+    title: 'Get Page Title',
+    description: 'Returns the current document title',
+    inputSchema: { type: 'object', properties: {} },
+    execute: async () => ({ title: document.title }),
+  },
+  { signal: controller.signal }
+);
+
+// Detect which surface is active:
+// 'document.modelContext' | 'window.toolManager' | 'navigator.modelContext' | 'polyfill'
+const { context, surface } = getModelContext();
+```
+
+See the [Browser Polyfill Guide](./docs-site/guide/browser-polyfill.md) for full details.
+
+---
+
 ## 🔌 Framework Adapters
 
 WebMCP provides zero-dependency adapters that bridge the core SDK to popular web frameworks via the `WebStandardHttpTransport`.
@@ -203,6 +241,9 @@ bun install
 
 # Run tests
 bun test
+
+# Run spec drift audit (also enforced in CI)
+bun run check:spec-drift
 
 # TypeScript type checking
 bun run check

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "description": "Offline W3C WebMCP specification surface contract used by scripts/check-spec-drift.ts when node_modules/webmcp-types/index.d.ts is not installed.",
+  "sources": {
+    "webmcpTypes": {
+      "package": "webmcp-types",
+      "version": "0.2.1",
+      "notes": "Declares Document.modelContext (WebMCP.ModelContext); does not declare Navigator.modelContext (deprecated in Chrome 150, removed in Chrome 152)."
+    },
+    "specDraft": {
+      "repository": "webmachinelearning/webmcp",
+      "branch": "main",
+      "snapshotDate": "2026-12-24",
+      "notes": "Exposes Window.toolManager (ToolManager) with registerTool(ToolManagerTool, ToolManagerRegisterToolOptions?) and waitForToolsUntil(promise)."
+    }
+  },
+  "surfaces": {
+    "document.modelContext": {
+      "status": "primary",
+      "globalTarget": "Document",
+      "property": "modelContext",
+      "requiredMethods": [
+        { "name": "registerTool", "minArity": 1, "returnsPromise": true },
+        { "name": "getTools", "minArity": 0, "returnsPromise": true },
+        { "name": "executeTool", "minArity": 1, "returnsPromise": true },
+        { "name": "waitForToolsUntil", "minArity": 1, "returnsPromise": false }
+      ],
+      "events": ["toolchange", "toolactivated", "toolcancel"]
+    },
+    "window.toolManager": {
+      "status": "experimental-draft",
+      "globalTarget": "Window",
+      "property": "toolManager",
+      "requiredMethods": [
+        { "name": "registerTool", "minArity": 1, "returnsPromise": true },
+        { "name": "waitForToolsUntil", "minArity": 1, "returnsPromise": false }
+      ]
+    },
+    "navigator.modelContext": {
+      "status": "legacy-fallback",
+      "globalTarget": "Navigator",
+      "property": "modelContext",
+      "notes": "Deprecated in Chrome 150, removed in Chrome 152; retained as backwards-compatible fallback without overwriting native implementations."
+    }
+  }
+}

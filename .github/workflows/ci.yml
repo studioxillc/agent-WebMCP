@@ -22,6 +22,9 @@ jobs:
       - name: Install Monorepo Dependencies
         run: bun install
 
+      - name: Run Spec Drift Audit
+        run: bun run check:spec-drift
+
       - name: Run TypeScript Type Check
         run: bun run check
 

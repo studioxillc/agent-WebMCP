@@ -1,9 +1,15 @@
 import type { WebMCPToolDefinition, WebMCPToolHandler } from '../types/index';
-import { injectWebMCPPolyfill, type ModelContext } from './polyfill';
+import {
+  getModelContext,
+  WebMCPPolyfill,
+  type ModelContext,
+  type SpecModelContext,
+  type ToolManagerLike,
+} from './polyfill';
 
 export interface DeclarativeOptions {
   root?: Document | Element | any;
-  modelContext?: ModelContext;
+  modelContext?: ModelContext | SpecModelContext | ToolManagerLike;
   autoSubmitForm?: boolean;
 }
 
@@ -12,8 +18,56 @@ export interface ParsedDeclarativeTool {
   element: Element;
 }
 
+function registerOnResolvedContext(
+  target: ModelContext | SpecModelContext | ToolManagerLike,
+  surface: string | null,
+  definition: WebMCPToolDefinition,
+  handler: WebMCPToolHandler
+): void {
+  if (surface === 'window.toolManager') {
+    (target as ToolManagerLike).registerTool({
+      name: definition.name,
+      naturalLanguageProperties: {
+        description: definition.description,
+        inputSchema: definition.inputSchema,
+      },
+      execute: (input) => handler((input ?? {}) as Record<string, any>),
+    });
+    return;
+  }
+
+  if (target instanceof WebMCPPolyfill || surface === 'document.modelContext') {
+    (target as SpecModelContext).registerTool({
+      name: definition.name,
+      description: definition.description,
+      inputSchema: definition.inputSchema,
+      execute: (input) => handler((input ?? {}) as Record<string, any>),
+    });
+    return;
+  }
+
+  // Legacy or custom modelContext passed explicitly:
+  // If registerTool declares >= 2 parameters (definition, handler) and is not a spec context,
+  // use the legacy 2-arg signature; otherwise use the spec 1-arg signature with `execute`.
+  const registerFn = (target as any).registerTool;
+  if (typeof registerFn !== 'function') return;
+
+  if (typeof (target as any).getTools === 'function' || registerFn.length < 2) {
+    registerFn.call(target, {
+      name: definition.name,
+      description: definition.description,
+      inputSchema: definition.inputSchema,
+      execute: (input: Record<string, unknown>) => handler((input ?? {}) as Record<string, any>),
+    });
+  } else {
+    registerFn.call(target, definition, handler);
+  }
+}
+
 /**
- * Parses DOM elements with `toolname` attributes into WebMCP tool definitions.
+ * Parses DOM elements with `toolname` attributes into WebMCP tool definitions
+ * and registers them on the resolved primary WebMCP context (`document.modelContext`
+ * preferred, then `window.toolManager`, then `navigator.modelContext`, or polyfill).
  */
 export function parseDeclarativeTools(options: DeclarativeOptions = {}): ParsedDeclarativeTool[] {
   const root = options.root || (typeof document !== 'undefined' ? document : null);
@@ -23,17 +77,31 @@ export function parseDeclarativeTools(options: DeclarativeOptions = {}): ParsedD
 
   const elements = Array.from(root.querySelectorAll('[toolname]')) as Element[];
   const parsedTools: ParsedDeclarativeTool[] = [];
-  const mc: ModelContext | null = options.modelContext || (typeof window !== 'undefined' ? injectWebMCPPolyfill() : null);
+
+  let mc: ModelContext | SpecModelContext | ToolManagerLike | null = options.modelContext ?? null;
+  let surface: string | null = null;
+  if (!mc) {
+    const ownerWindow = root?.defaultView ?? (typeof window !== 'undefined' ? window : null);
+    if (ownerWindow) {
+      const resolved = getModelContext(ownerWindow);
+      mc = resolved.context;
+      surface = resolved.surface;
+    }
+  }
+
   const autoSubmitForm = options.autoSubmitForm !== false;
 
   for (const el of elements) {
     const name = el.getAttribute('toolname');
     if (!name) continue;
 
-    const description = el.getAttribute('tooldescription') || el.getAttribute('title') || `Execute ${name} form action`;
+    const description =
+      el.getAttribute('tooldescription') || el.getAttribute('title') || `Execute ${name} form action`;
 
     // Discover tool parameters from children or inputs
-    const paramElements = Array.from(el.querySelectorAll('[toolparam], input[name], textarea[name], select[name]')) as Element[];
+    const paramElements = Array.from(
+      el.querySelectorAll('[toolparam], input[name], textarea[name], select[name]')
+    ) as Element[];
     const properties: Record<string, any> = {};
     const required: string[] = [];
 
@@ -51,7 +119,8 @@ export function parseDeclarativeTools(options: DeclarativeOptions = {}): ParsedD
 
       properties[paramName] = {
         type: jsonType,
-        description: input.getAttribute('placeholder') || input.getAttribute('aria-label') || paramName,
+        description:
+          input.getAttribute('placeholder') || input.getAttribute('aria-label') || paramName,
       };
 
       if (input.hasAttribute('required')) {
@@ -73,7 +142,9 @@ export function parseDeclarativeTools(options: DeclarativeOptions = {}): ParsedD
     const handler: WebMCPToolHandler = async (args: Record<string, any>) => {
       // Populate inputs with args if called programmatically
       for (const [key, val] of Object.entries(args)) {
-        const matchingInput = el.querySelector(`[toolparam="${key}"], [name="${key}"]`) as Element | null;
+        const matchingInput = el.querySelector(
+          `[toolparam="${key}"], [name="${key}"]`
+        ) as Element | null;
         if (matchingInput) {
           const inputEl = matchingInput as HTMLInputElement;
           if (matchingInput.getAttribute('type') === 'checkbox') {
@@ -97,7 +168,7 @@ export function parseDeclarativeTools(options: DeclarativeOptions = {}): ParsedD
     };
 
     if (mc) {
-      mc.registerTool(definition, handler);
+      registerOnResolvedContext(mc, surface, definition, handler);
     }
 
     parsedTools.push({ definition, element: el });
