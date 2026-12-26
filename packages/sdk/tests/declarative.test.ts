@@ -119,4 +119,39 @@ describe('Declarative HTML Form Attribute Parser', () => {
     const parsed = parseDeclarativeTools({ root: null });
     expect(parsed).toEqual([]);
   });
+
+  test('should register declarative tools on resolved primary document.modelContext surface', async () => {
+    const registered: any[] = [];
+    const nativeDocModelContext = {
+      registerTool: async (tool: any) => {
+        registered.push(tool);
+      },
+      waitForToolsUntil: () => {},
+      getTools: async () => [],
+      executeTool: async () => '',
+    };
+
+    const mockForm = {
+      getAttribute: (attr: string) => {
+        if (attr === 'toolname') return 'newsletter_signup';
+        if (attr === 'tooldescription') return 'Subscribe to newsletter';
+        return null;
+      },
+      querySelectorAll: () => [],
+      querySelector: () => null,
+      tagName: 'FORM',
+    };
+
+    const mockDocument: any = {
+      modelContext: nativeDocModelContext,
+      querySelectorAll: (selector: string) => (selector === '[toolname]' ? [mockForm] : []),
+    };
+    mockDocument.defaultView = { document: mockDocument, navigator: {} };
+
+    const parsed = parseDeclarativeTools({ root: mockDocument });
+    expect(parsed.length).toBe(1);
+    expect(registered.length).toBe(1);
+    expect(registered[0].name).toBe('newsletter_signup');
+    expect(typeof registered[0].execute).toBe('function');
+  });
 });
