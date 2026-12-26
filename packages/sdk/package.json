@@ -36,5 +36,10 @@
     "typescript"
   ],
   "author": "Studio Xi LLC",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/studioxillc/agent-WebMCP.git",
+    "directory": "packages/sdk"
+  }
 }

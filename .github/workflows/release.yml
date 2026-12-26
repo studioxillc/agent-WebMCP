@@ -32,8 +32,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.x'
-          registry-url: 'https://registry.npmjs.org'
+          node-version: '24.x'
+
+      # npm Trusted Publishing (OIDC) requires npm >= 11.5.1 and Node >= 22.14.0.
+      - name: Ensure npm supports Trusted Publishing
+        run: |
+          npm install -g npm@latest
+          node -v
+          npm -v
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -86,18 +92,21 @@ jobs:
       - name: Publish to NPM & Sync Release Tags
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::NPM_TOKEN secret is not set! Please configure NPM_TOKEN in repository secrets."
+          # Authenticate via npm Trusted Publishing (GitHub OIDC); no stored NPM_TOKEN.
+          rm -f ~/.npmrc
+          if [ -f .npmrc ] && grep -q '_authToken' .npmrc; then
+            echo "::error::Project .npmrc contains an auth token; remove it so OIDC Trusted Publishing is used."
             exit 1
           fi
 
-          echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
-
-          echo "Publishing packages to NPM..."
+          echo "Publishing packages to NPM via Trusted Publishing..."
+          trap 'node scripts/rewrite-workspace-protocol.mjs restore' EXIT
+          node scripts/rewrite-workspace-protocol.mjs rewrite
           bun x changeset publish
+          node scripts/rewrite-workspace-protocol.mjs restore
+          trap - EXIT
 
           NEW_VER=$(node -p "require('./packages/sdk/package.json').version")
           echo "Committing version bump to $NEW_VER and syncing release tags..."
