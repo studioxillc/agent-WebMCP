@@ -85,7 +85,7 @@ export default defineConfig({
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/studioxillc/agent-WebMCP' },
-      { icon: 'npm', link: 'https://www.npmjs.com/package/@thestudioxi/webmcp' },
+      { icon: 'npm', link: 'https://www.npmjs.com/package/@studioxi/webmcp' },
     ],
 
     footer: {

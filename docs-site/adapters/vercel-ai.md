@@ -5,7 +5,7 @@ The Vercel AI SDK adapter converts WebMCP tool definitions into Vercel AI SDK `t
 ## Installation
 
 ```bash
-bun add @thestudioxi/webmcp @thestudioxi/webmcp-adapter-vercel-ai ai zod
+bun add @studioxi/webmcp @studioxi/webmcp-adapter-vercel-ai ai zod
 ```
 
 ## Usage
@@ -13,8 +13,8 @@ bun add @thestudioxi/webmcp @thestudioxi/webmcp-adapter-vercel-ai ai zod
 ### Basic — Convert Tools
 
 ```ts
-import { webmcpToVercelAITools } from '@thestudioxi/webmcp-adapter-vercel-ai';
-import { createBackendAgentClient } from '@thestudioxi/webmcp';
+import { webmcpToVercelAITools } from '@studioxi/webmcp-adapter-vercel-ai';
+import { createBackendAgentClient } from '@studioxi/webmcp';
 import { streamText } from 'ai';
 import { openai } from '@ai-sdk/openai';
 
@@ -44,7 +44,7 @@ const result = streamText({
 The backend SDK provides a convenience method that does the conversion automatically:
 
 ```ts
-import { createBackendAgentClient } from '@thestudioxi/webmcp';
+import { createBackendAgentClient } from '@studioxi/webmcp';
 import { streamText } from 'ai';
 
 const agent = createBackendAgentClient({ transport: myTransport });

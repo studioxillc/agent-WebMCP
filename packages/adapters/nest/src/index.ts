@@ -5,7 +5,7 @@ import {
   type WebMCPToolDefinition,
   type WebMCPToolHandler,
   type WebStandardHttpTransportOptions,
-} from '@thestudioxi/webmcp';
+} from '@studioxi/webmcp';
 
 /**
  * Self-contained WebMCP adapter for NestJS and similar server-side frameworks.

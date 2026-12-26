@@ -5,11 +5,11 @@
 
 ## Objective
 
-Build a Next.js example app in `examples/nextjs-vercel-ai` demonstrating WebMCP integration with Vercel AI SDK (`ai` package), along with a Vercel AI SDK tool adapter utility in `@thestudioxi/webmcp/backend`.
+Build a Next.js example app in `examples/nextjs-vercel-ai` demonstrating WebMCP integration with Vercel AI SDK (`ai` package), along with a Vercel AI SDK tool adapter utility in `@studioxi/webmcp/backend`.
 
 ## Tasks
 
-- [x] Create Vercel AI SDK tool adapter utility (`packages/sdk/src/backend/vercel-ai.ts`) and export from `@thestudioxi/webmcp`.
+- [x] Create Vercel AI SDK tool adapter utility (`packages/sdk/src/backend/vercel-ai.ts`) and export from `@studioxi/webmcp`.
 - [x] Add unit tests for Vercel AI SDK tool adapter (`packages/sdk/tests/vercel-ai.test.ts`).
 - [x] Initialize Next.js 15 App Router project in `examples/nextjs-vercel-ai`.
 - [x] Configure `package.json`, `tsconfig.json`, `next.config.ts`, and monorepo scripts.

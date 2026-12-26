@@ -18,11 +18,11 @@
     "composite": true,
     "baseUrl": ".",
     "paths": {
-      "@thestudioxi/webmcp": ["packages/sdk/src/index.ts"],
-      "@thestudioxi/webmcp-adapter-vercel-ai": ["packages/adapters/vercel-ai/src/index.ts"],
-      "@thestudioxi/webmcp-adapter-express": ["packages/adapters/express/src/index.ts"],
-      "@thestudioxi/webmcp-adapter-hono": ["packages/adapters/hono/src/index.ts"],
-      "@thestudioxi/webmcp-adapter-nest": ["packages/adapters/nest/src/index.ts"]
+      "@studioxi/webmcp": ["packages/sdk/src/index.ts"],
+      "@studioxi/webmcp-adapter-vercel-ai": ["packages/adapters/vercel-ai/src/index.ts"],
+      "@studioxi/webmcp-adapter-express": ["packages/adapters/express/src/index.ts"],
+      "@studioxi/webmcp-adapter-hono": ["packages/adapters/hono/src/index.ts"],
+      "@studioxi/webmcp-adapter-nest": ["packages/adapters/nest/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "dist", "graphify-out"]

@@ -2,7 +2,7 @@
 
 ## Mission
 
-**agent-WebMCP** (`@thestudioxi/webmcp`) is an open-source, AI-native TypeScript SDK and runtime bridge designed to make web content, browser extensions, and web applications seamlessly accessible to autonomous AI agents.
+**agent-WebMCP** (`@studioxi/webmcp`) is an open-source, AI-native TypeScript SDK and runtime bridge designed to make web content, browser extensions, and web applications seamlessly accessible to autonomous AI agents.
 
 Our goal is to be the **de facto production SDK, framework adapter layer, and polyfill engine** for the Web Model Context Protocol (WebMCP) ecosystem.
 
@@ -23,7 +23,7 @@ The **W3C Web Machine Learning Community Group** incubates the official WebMCP s
                                      │ Specs & Types (webmcp-types)
                                      ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                  @thestudioxi/webmcp (SDK & Polyfill)                   │
+│                  @studioxi/webmcp (SDK & Polyfill)                   │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
 │  │ 1. Standard Polyfill & Compliance Layer                           │  │
 │  │    • Primary document.modelContext polyfill (webmcp-types@0.2.1)  │  │
@@ -55,7 +55,7 @@ The **W3C Web Machine Learning Community Group** incubates the official WebMCP s
    - Parse and convert W3C declarative HTML `<form>` attributes into registered MCP tools on the resolved primary context.
 
 2. **Ecosystem & Ergonomics Track (Developer Enablement)**
-   - Provide framework adapters (`@thestudioxi/webmcp-adapter-*`) for popular web frameworks (Vercel AI SDK, Hono, Express, NestJS).
+   - Provide framework adapters (`@studioxi/webmcp-adapter-*`) for popular web frameworks (Vercel AI SDK, Hono, Express, NestJS).
    - Support bi-directional multi-environment transports (`MessageChannel`, `WebSocket`, `HTTP/SSE`) so agents can run in Node.js, Bun, browser extensions, or remote servers.
    - Act as an active feedback loop to the W3C WebML CG by identifying real-world gaps, edge cases, and developer experience friction.
 

@@ -1,4 +1,4 @@
-import type { WebMCPToolDefinition } from '@thestudioxi/webmcp';
+import type { WebMCPToolDefinition } from '@studioxi/webmcp';
 
 export const BROWSER_NAVIGATE_TOOL: WebMCPToolDefinition = {
   name: 'browser_navigate',

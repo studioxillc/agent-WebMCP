@@ -2,7 +2,7 @@
 
 import { useChat } from 'ai/react';
 import { useEffect, useRef, useState } from 'react';
-import { createFrontendBridge, MessageChannelTransport } from '@thestudioxi/webmcp';
+import { createFrontendBridge, MessageChannelTransport } from '@studioxi/webmcp';
 
 export default function WebMCPAgentPage() {
   const bridgeRef = useRef<any>(null);

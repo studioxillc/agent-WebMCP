@@ -3,7 +3,7 @@
   "changelog": ["@changesets/changelog-github", { "repo": "studioxillc/agent-WebMCP" }],
   "commit": false,
   "fixed": [
-    ["@thestudioxi/webmcp", "@thestudioxi/webmcp-adapter-*"]
+    ["@studioxi/webmcp", "@studioxi/webmcp-adapter-*"]
   ],
   "linked": [],
   "access": "public",

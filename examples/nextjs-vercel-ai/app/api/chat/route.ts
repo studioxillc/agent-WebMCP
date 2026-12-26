@@ -7,8 +7,8 @@ import {
   createBackendAgentClient,
   createFrontendBridge,
   MessageChannelTransport,
-} from '@thestudioxi/webmcp';
-import { webmcpToVercelAITools } from '@thestudioxi/webmcp-adapter-vercel-ai';
+} from '@studioxi/webmcp';
+import { webmcpToVercelAITools } from '@studioxi/webmcp-adapter-vercel-ai';
 
 export const runtime = 'nodejs';
 

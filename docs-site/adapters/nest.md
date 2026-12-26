@@ -5,14 +5,14 @@ The NestJS adapter provides a self-contained `WebMCPAdapter` class that bundles 
 ## Installation
 
 ```bash
-npm install @thestudioxi/webmcp @thestudioxi/webmcp-adapter-nest @nestjs/common
+npm install @studioxi/webmcp @studioxi/webmcp-adapter-nest @nestjs/common
 ```
 
 ## Usage
 
 ```ts
 import { Controller, Post, Req, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-import { WebMCPAdapter } from '@thestudioxi/webmcp-adapter-nest';
+import { WebMCPAdapter } from '@studioxi/webmcp-adapter-nest';
 
 @Controller('api/webmcp')
 export class WebMCPController implements OnModuleInit, OnModuleDestroy {

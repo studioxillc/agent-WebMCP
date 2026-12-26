@@ -41,8 +41,8 @@ onUnmounted(() => {
 
 <div class="wmcp-badges">
   <a href="https://github.com/studioxillc/agent-WebMCP/actions"><img src="https://img.shields.io/github/actions/workflow/status/studioxillc/agent-WebMCP/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
-  <a href="https://www.npmjs.com/package/@thestudioxi/webmcp"><img src="https://img.shields.io/npm/v/@thestudioxi/webmcp?style=flat-square&color=10b981" alt="npm version" /></a>
-  <a href="https://www.npmjs.com/package/@thestudioxi/webmcp"><img src="https://img.shields.io/npm/dw/@thestudioxi/webmcp?style=flat-square&color=10b981" alt="npm downloads" /></a>
+  <a href="https://www.npmjs.com/package/@studioxi/webmcp"><img src="https://img.shields.io/npm/v/@studioxi/webmcp?style=flat-square&color=10b981" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@studioxi/webmcp"><img src="https://img.shields.io/npm/dw/@studioxi/webmcp?style=flat-square&color=10b981" alt="npm downloads" /></a>
   <a href="https://github.com/studioxillc/agent-WebMCP"><img src="https://img.shields.io/github/stars/studioxillc/agent-WebMCP?style=flat-square" alt="GitHub stars" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/github/license/studioxillc/agent-WebMCP?style=flat-square" alt="License" /></a>
 </div>
@@ -52,7 +52,7 @@ onUnmounted(() => {
   <span class="separator">&bull;</span>
   <a href="https://github.com/studioxillc/agent-WebMCP">GitHub</a>
   <span class="separator">&bull;</span>
-  <a href="https://www.npmjs.com/package/@thestudioxi/webmcp">npm</a>
+  <a href="https://www.npmjs.com/package/@studioxi/webmcp">npm</a>
   <span class="separator">&bull;</span>
   <a href="/agent-WebMCP/demo/">Demo</a>
 </div>
@@ -64,7 +64,7 @@ onUnmounted(() => {
 ## Quick Start
 
 ```ts
-import { WebMCPServer, WebStandardHttpTransport } from '@thestudioxi/webmcp';
+import { WebMCPServer, WebStandardHttpTransport } from '@studioxi/webmcp';
 
 const server = new WebMCPServer({
   transport: new WebStandardHttpTransport(),
@@ -99,15 +99,15 @@ await server.start();
 ::: code-group
 
 ```bash [bun]
-bun add @thestudioxi/webmcp
+bun add @studioxi/webmcp
 ```
 
 ```bash [npm]
-npm install @thestudioxi/webmcp
+npm install @studioxi/webmcp
 ```
 
 ```bash [pnpm]
-pnpm add @thestudioxi/webmcp
+pnpm add @studioxi/webmcp
 ```
 
 :::

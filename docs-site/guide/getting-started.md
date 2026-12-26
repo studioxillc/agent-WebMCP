@@ -11,15 +11,15 @@ Install the core SDK with your preferred package manager:
 ::: code-group
 
 ```bash [bun]
-bun add @thestudioxi/webmcp
+bun add @studioxi/webmcp
 ```
 
 ```bash [npm]
-npm install @thestudioxi/webmcp
+npm install @studioxi/webmcp
 ```
 
 ```bash [pnpm]
-pnpm add @thestudioxi/webmcp
+pnpm add @studioxi/webmcp
 ```
 
 :::
@@ -32,7 +32,7 @@ Create a WebMCP server that exposes tools to AI agents:
 import {
   WebMCPServer,
   WebStandardHttpTransport,
-} from '@thestudioxi/webmcp';
+} from '@studioxi/webmcp';
 
 // 1. Create a transport (HTTP for web servers)
 const transport = new WebStandardHttpTransport();
@@ -67,7 +67,7 @@ await server.start();
 Connect an AI agent to the server and call tools:
 
 ```ts
-import { WebMCPClient } from '@thestudioxi/webmcp';
+import { WebMCPClient } from '@studioxi/webmcp';
 
 const client = new WebMCPClient({ transport });
 await client.connect();
@@ -90,19 +90,19 @@ Expose your WebMCP server over HTTP with a framework adapter:
 ::: code-group
 
 ```bash [Express.js]
-bun add @thestudioxi/webmcp-adapter-express express
+bun add @studioxi/webmcp-adapter-express express
 ```
 
 ```bash [Hono]
-bun add @thestudioxi/webmcp-adapter-hono hono
+bun add @studioxi/webmcp-adapter-hono hono
 ```
 
 ```bash [NestJS]
-bun add @thestudioxi/webmcp-adapter-nest @nestjs/common
+bun add @studioxi/webmcp-adapter-nest @nestjs/common
 ```
 
 ```bash [Vercel AI SDK]
-bun add @thestudioxi/webmcp-adapter-vercel-ai ai zod
+bun add @studioxi/webmcp-adapter-vercel-ai ai zod
 ```
 
 :::

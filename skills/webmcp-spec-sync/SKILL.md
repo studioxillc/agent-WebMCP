@@ -1,17 +1,17 @@
 ---
 name: webmcp-spec-sync
-description: Guidelines and procedure for syncing @thestudioxi/webmcp with the official W3C WebML CG WebMCP specification (webmachinelearning/webmcp), auditing spec drift, and patching gaps or polyfills.
+description: Guidelines and procedure for syncing @studioxi/webmcp with the official W3C WebML CG WebMCP specification (webmachinelearning/webmcp), auditing spec drift, and patching gaps or polyfills.
 ---
 
 # WebMCP Specification Synchronization & Patching Skill
 
-Use this skill when auditing, implementing, or updating `@thestudioxi/webmcp` to align with the official W3C WebMCP specification (`webmachinelearning/webmcp`) and `webmcp-types`.
+Use this skill when auditing, implementing, or updating `@studioxi/webmcp` to align with the official W3C WebMCP specification (`webmachinelearning/webmcp`) and `webmcp-types`.
 
 ## Scope & Purpose
 
 The official W3C WebMCP specification is hosted at [`webmachinelearning/webmcp`](https://github.com/webmachinelearning/webmcp).
 
-Current browser API surfaces tracked by `@thestudioxi/webmcp`:
+Current browser API surfaces tracked by `@studioxi/webmcp`:
 - **`document.modelContext`** — current primary surface per `webmcp-types@0.2.1` (`registerTool`, `getTools`, `executeTool`, `waitForToolsUntil`, `EventTarget` events). `navigator.modelContext` was deprecated in Chrome 150 and removed in Chrome 152.
 - **`window.toolManager`** — forward-compatible / experimental Dec 24, 2026 `webmachinelearning/webmcp` spec draft (`registerTool` with `naturalLanguageProperties`, `waitForToolsUntil`).
 - **`navigator.modelContext`** — legacy fallback retained without overwriting native browser implementations.
@@ -33,7 +33,7 @@ When requested to check alignment with the W3C WebMCP spec:
   - `declarative-api-explainer.md` (HTML `<form>` attributes)
   - Open Issues & PRs for upcoming API revisions
 - Check official type package: `webmcp-types` on npm (`Document.modelContext` / `WebMCP.ModelContext`).
-- Compare with `@thestudioxi/webmcp` definitions and contract:
+- Compare with `@studioxi/webmcp` definitions and contract:
   - `packages/sdk/src/frontend/polyfill.ts`
   - `packages/sdk/src/frontend/declarative.ts`
   - `packages/sdk/src/types/index.ts`
@@ -46,14 +46,14 @@ When a new spec feature or gap is identified:
   - Install on `document.modelContext` as the primary surface when missing, expose `window.toolManager` sharing the same registry, and keep `navigator.modelContext` as a legacy fallback.
   - Never overwrite a native `document.modelContext`, `window.toolManager`, or `navigator.modelContext`.
   - Keep `getModelContext()` resolving in order: `document.modelContext` → `window.toolManager` → `navigator.modelContext` → `polyfill`.
-  - Guard global TypeScript augmentations so installing `webmcp-types` alongside `@thestudioxi/webmcp` never triggers declaration conflicts.
+  - Guard global TypeScript augmentations so installing `webmcp-types` alongside `@studioxi/webmcp` never triggers declaration conflicts.
 - **Declarative Form Parser**:
   - Parse `<form toolname="..." tooldescription="...">` and `<input toolparam="...">` attributes and register them onto the resolved primary WebMCP context.
 
 ### Step 3: Patching Gaps Before Upstream Fixes
 If a spec proposal or `webmcp-types` contains an unresolved issue:
 1. Document the gap in `docs/architecture/` as an ADR or compatibility record.
-2. Implement a defensive runtime check in `@thestudioxi/webmcp` (e.g., fallback schema parsing, permissive parameter handling).
+2. Implement a defensive runtime check in `@studioxi/webmcp` (e.g., fallback schema parsing, permissive parameter handling).
 3. Ensure backwards compatibility with earlier versions of the SDK.
 
 ### Step 4: Verification

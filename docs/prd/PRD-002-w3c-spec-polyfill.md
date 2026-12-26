@@ -2,7 +2,7 @@
 
 - **Status**: Active (Phase 2 — Realigned to `document.modelContext` & Dec 24, 2026 `window.toolManager` draft)
 - **Target Version**: v0.4.0+
-- **Primary Package**: `@thestudioxi/webmcp`
+- **Primary Package**: `@studioxi/webmcp`
 - **Spec Repository**: [`webmachinelearning/webmcp`](https://github.com/webmachinelearning/webmcp)
 
 ## Problem Statement
@@ -51,7 +51,7 @@ Web application developers need a lightweight, native-first polyfill that target
    - Register discovered tools onto the resolved primary WebMCP context (`document.modelContext` / `window.toolManager` / `navigator.modelContext` / polyfill).
 
 6. **Upstream Compatibility & Automated Spec Drift Audit**:
-   - Guard global TypeScript augmentations so installing `webmcp-types` alongside `@thestudioxi/webmcp` produces no declaration conflicts.
+   - Guard global TypeScript augmentations so installing `webmcp-types` alongside `@studioxi/webmcp` produces no declaration conflicts.
    - Run `bun run check:spec-drift` in `.github/workflows/ci.yml` completely offline: parse `node_modules/webmcp-types/index.d.ts` when installed, or validate against the checked-in `scripts/webmcp-spec-contract.json` contract, and verify runtime injection, method arities, Promise contracts, and shared-registry behavior.
 
 ### Non-Functional

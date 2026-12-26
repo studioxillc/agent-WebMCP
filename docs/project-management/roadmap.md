@@ -1,9 +1,9 @@
-# Project Roadmap - agent-WebMCP (`@thestudioxi/webmcp`)
+# Project Roadmap - agent-WebMCP (`@studioxi/webmcp`)
 
 ## Phase 1: Core Foundation, Adapters & Docs (Completed ✅)
-- Monorepo structure with Bun & TypeScript workspaces (`@thestudioxi/webmcp`).
+- Monorepo structure with Bun & TypeScript workspaces (`@studioxi/webmcp`).
 - Core `WebMCPClient`, `WebMCPServer`, and bi-directional transports (`WebSocketTransport`, `MessageChannelTransport`, `HttpStandardTransport`).
-- Zero-config Framework Adapters: Vercel AI SDK (`@thestudioxi/webmcp-adapter-vercel-ai`), Express (`...-adapter-express`), Hono (`...-adapter-hono`), and NestJS bridge.
+- Zero-config Framework Adapters: Vercel AI SDK (`@studioxi/webmcp-adapter-vercel-ai`), Express (`...-adapter-express`), Hono (`...-adapter-hono`), and NestJS bridge.
 - Interactive documentation site & live browser playground (`docs-site`).
 - Automated release pipeline with Changesets & GitHub Actions (`.github/workflows/release.yml`).
 - AI-Native setup: `AGENTS.md`, `VISION.md`, Graphify scripts, and skills (`skills/webmcp-spec-sync`).

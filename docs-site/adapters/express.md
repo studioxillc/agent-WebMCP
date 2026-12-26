@@ -5,15 +5,15 @@ The Express adapter converts WebMCP's Web Standard HTTP transport into Express.j
 ## Installation
 
 ```bash
-bun add @thestudioxi/webmcp @thestudioxi/webmcp-adapter-express express
+bun add @studioxi/webmcp @studioxi/webmcp-adapter-express express
 ```
 
 ## Usage
 
 ```ts
 import express from 'express';
-import { WebMCPServer, WebStandardHttpTransport } from '@thestudioxi/webmcp';
-import { createExpressWebMCPMiddleware } from '@thestudioxi/webmcp-adapter-express';
+import { WebMCPServer, WebStandardHttpTransport } from '@studioxi/webmcp';
+import { createExpressWebMCPMiddleware } from '@studioxi/webmcp-adapter-express';
 
 // Create transport and server
 const transport = new WebStandardHttpTransport();

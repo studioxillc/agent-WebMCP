@@ -1,22 +1,22 @@
-# @thestudioxi/webmcp
+# @studioxi/webmcp
 
 > Official TypeScript SDK for WebMCP — Connecting Web AI agents to browser content and local network resources via the Model Context Protocol.
 
 [![CI](https://github.com/studioxillc/agent-WebMCP/actions/workflows/ci.yml/badge.svg)](https://github.com/studioxillc/agent-WebMCP/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/@thestudioxi/webmcp.svg)](https://www.npmjs.com/package/@thestudioxi/webmcp)
+[![npm version](https://img.shields.io/npm/v/@studioxi/webmcp.svg)](https://www.npmjs.com/package/@studioxi/webmcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Installation
 
 ```bash
 # Using Bun
-bun add @thestudioxi/webmcp
+bun add @studioxi/webmcp
 
 # Using npm
-npm install @thestudioxi/webmcp
+npm install @studioxi/webmcp
 
 # Using pnpm / yarn
-pnpm add @thestudioxi/webmcp
+pnpm add @studioxi/webmcp
 ```
 
 ## Quick Start
@@ -24,7 +24,7 @@ pnpm add @thestudioxi/webmcp
 ### 1. Register WebMCP Server & Tools in Frontend
 
 ```typescript
-import { createFrontendBridge, MessageChannelTransport } from '@thestudioxi/webmcp';
+import { createFrontendBridge, MessageChannelTransport } from '@studioxi/webmcp';
 
 const channel = new MessageChannel();
 const frontendTransport = new MessageChannelTransport(channel.port1);
@@ -51,7 +51,7 @@ await bridge.start();
 ### 2. Connect AI Agent Client in Backend
 
 ```typescript
-import { createBackendAgentClient, MessageChannelTransport } from '@thestudioxi/webmcp';
+import { createBackendAgentClient, MessageChannelTransport } from '@studioxi/webmcp';
 
 const backendTransport = new MessageChannelTransport(channel.port2);
 

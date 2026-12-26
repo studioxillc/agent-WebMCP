@@ -33,7 +33,7 @@ async function runAICodeReview() {
 
   console.log(`🤖 Sending PR diff (${diff.length} bytes) to Gemini API for code review...`);
 
-  const prompt = `You are a Senior Staff Code Reviewer auditing a Pull Request for **agent-WebMCP** (@thestudioxi/webmcp).
+  const prompt = `You are a Senior Staff Code Reviewer auditing a Pull Request for **agent-WebMCP** (@studioxi/webmcp).
 
 ### Repository Architecture & Standards:
 1. **Runtime & Tooling**: Bun + TypeScript monorepo.

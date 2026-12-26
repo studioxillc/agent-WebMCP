@@ -1,10 +1,10 @@
 # Browser Polyfill & API Surfaces
 
-`@thestudioxi/webmcp` includes a lightweight browser polyfill (`injectWebMCPPolyfill`), a surface resolver (`getModelContext`), and a declarative HTML attribute parser (`parseDeclarativeTools`) so web applications can register tools consistently across browser versions and evolving W3C WebMCP specifications.
+`@studioxi/webmcp` includes a lightweight browser polyfill (`injectWebMCPPolyfill`), a surface resolver (`getModelContext`), and a declarative HTML attribute parser (`parseDeclarativeTools`) so web applications can register tools consistently across browser versions and evolving W3C WebMCP specifications.
 
 ## WebMCP Browser API Surfaces
 
-The WebMCP browser API has evolved across three surfaces. `@thestudioxi/webmcp` supports all three cleanly without overwriting any native implementation provided by the browser:
+The WebMCP browser API has evolved across three surfaces. `@studioxi/webmcp` supports all three cleanly without overwriting any native implementation provided by the browser:
 
 | Surface | Role | Specification Reference |
 |---|---|---|
@@ -25,7 +25,7 @@ The WebMCP browser API has evolved across three surfaces. `@thestudioxi/webmcp` 
 Install the polyfill and register tools using the `webmcp-types@0.2.1` spec-shaped API:
 
 ```ts
-import { injectWebMCPPolyfill } from '@thestudioxi/webmcp';
+import { injectWebMCPPolyfill } from '@studioxi/webmcp';
 
 const modelContext = injectWebMCPPolyfill();
 const abortController = new AbortController();
@@ -78,7 +78,7 @@ The Dec 24, 2026 W3C WebMCP specification draft defines `window.toolManager` (`r
 When `injectWebMCPPolyfill()` runs, it exposes a forward-compatible `window.toolManager` backed by the **same tool registry** as `document.modelContext`:
 
 ```ts
-import { injectWebMCPPolyfill } from '@thestudioxi/webmcp';
+import { injectWebMCPPolyfill } from '@studioxi/webmcp';
 
 injectWebMCPPolyfill();
 
@@ -111,10 +111,10 @@ Use `getModelContext(targetWindow?)` to inspect and retrieve the active browser 
 1. `'document.modelContext'` — native `document.modelContext`
 2. `'window.toolManager'` — native `window.toolManager`
 3. `'navigator.modelContext'` — native legacy `navigator.modelContext`
-4. `'polyfill'` — `@thestudioxi/webmcp` polyfill installed on `targetWindow`
+4. `'polyfill'` — `@studioxi/webmcp` polyfill installed on `targetWindow`
 
 ```ts
-import { getModelContext } from '@thestudioxi/webmcp';
+import { getModelContext } from '@studioxi/webmcp';
 
 const { context, surface } = getModelContext();
 console.log('Active WebMCP surface:', surface);
@@ -145,7 +145,7 @@ mc.unregisterTool('ping');
 `parseDeclarativeTools()` scans the DOM for elements with `toolname`, `tooldescription`, and `toolparam` attributes and registers them onto the resolved primary WebMCP context:
 
 ```ts
-import { parseDeclarativeTools } from '@thestudioxi/webmcp';
+import { parseDeclarativeTools } from '@studioxi/webmcp';
 
 const tools = parseDeclarativeTools({ root: document });
 ```
